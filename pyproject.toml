@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsonl-distillation-pack-builder"
+version = "0.1.0"
+description = "Packs variable-length distillation and SFT conversations into fixed-context max_seq_len bins using Best-Fit Decreasing (BFD) with attention-mask span metadata to minimize padding waste"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+jsonl-distillation-pack-builder = "jsonl_distillation_pack_builder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jsonl_distillation_pack_builder*"]
